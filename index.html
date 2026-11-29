@@ -286,9 +286,9 @@
           <div class="classic-garage-copy">
             <p class="card-kicker">NUEVA COLECCIÓN</p>
             <h3 id="classicGarageTeaserTitle">EL GARAGE<br><em>CLÁSICO.</em></h3>
-            <p>Historias, diseño e ingeniería de los autos que marcaron generaciones.</p>
+            <p>Doce leyendas japonesas de los años 60, 70, 80 y 90, del Toyota 2000GT al Supra A80.</p>
             <button class="button button-red" type="button" data-bs-toggle="modal" data-bs-target="#classicGarageModal">
-              Descubrir el garage <span aria-hidden="true">↗</span>
+              Explorar 12 clásicos <span aria-hidden="true">↗</span>
             </button>
           </div>
         </article>
@@ -353,25 +353,103 @@
     </div>
   </div>
   <div class="modal fade vehicle-modal classic-garage-modal" id="classicGarageModal" tabindex="-1" aria-labelledby="classicGarageModalTitle" aria-describedby="classicGarageDescription" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <button type="button" class="vehicle-modal-close" data-bs-dismiss="modal" aria-label="Cerrar">×</button>
-        <div class="classic-garage-grid">
-          <div class="classic-garage-art classic-garage-modal-art" aria-hidden="true">
-            <span class="classic-garage-art-label">SPECIAL<br>STAGE</span>
-            <span class="classic-garage-art-index">CLASSIC / 01</span>
-          </div>
-          <div class="classic-garage-modal-copy">
-            <p class="card-kicker">UNA NUEVA COLECCIÓN</p>
-            <h2 id="classicGarageModalTitle">EL GARAGE<br><em>CLÁSICO.</em></h2>
-            <p class="vehicle-modal-description" id="classicGarageDescription">Estamos preparando un espacio para celebrar autos clásicos de distintas épocas y lugares. Muy pronto, cada máquina tendrá su propia historia.</p>
-            <ul class="classic-garage-highlights" aria-label="Lo que encontrarás">
-              <li><span>01</span> Diseño que perdura</li>
-              <li><span>02</span> Ingeniería con carácter</li>
-              <li><span>03</span> Historias de carretera</li>
-            </ul>
-            <p class="classic-garage-status">COLECCIÓN EN PREPARACIÓN</p>
-          </div>
+        <div class="modal-body classic-garage-modal-body">
+          <header class="classic-garage-heading">
+            <div>
+              <p class="card-kicker">SPECIAL STAGE · ARCHIVO JDM</p>
+              <h2 id="classicGarageModalTitle">CLÁSICOS<br><em>JAPONESES.</em></h2>
+            </div>
+            <p id="classicGarageDescription">Doce máquinas que definieron cuatro décadas de diseño, competición e ingeniería japonesa.</p>
+          </header>
+          <section class="classic-vehicle-grid" aria-label="Colección de 12 vehículos clásicos JDM">
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-art classic-vehicle-art-toyota">
+                <span class="classic-vehicle-era">1967 · AÑOS 60</span>
+                <span class="classic-vehicle-code">2000 GT</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Toyota 2000GT</h3><p>2.0 L · 6 en línea · Gran turismo</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-art classic-vehicle-art-mazda">
+                <span class="classic-vehicle-era">1967 · AÑOS 60</span>
+                <span class="classic-vehicle-code">110 S</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Mazda Cosmo Sport</h3><p>982 cc · Rotativo 10A · Coupé</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-art classic-vehicle-art-nissan">
+                <span class="classic-vehicle-era">1969 · AÑOS 60</span>
+                <span class="classic-vehicle-code">S30</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Nissan Fairlady Z</h3><p>2.0 L · 6 en línea · Serie S30</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-art classic-vehicle-art-nissan">
+                <span class="classic-vehicle-era">1970 · AÑOS 70</span>
+                <span class="classic-vehicle-code">HAKOSUKA</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Nissan Skyline GT-R</h3><p>2.0 L · S20 · Primera generación</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-art classic-vehicle-art-mazda">
+                <span class="classic-vehicle-era">1971 · AÑOS 70</span>
+                <span class="classic-vehicle-code">SAVANNA</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Mazda Savanna RX-3</h3><p>10A / 12A · Rotativo · Coupé</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-art classic-vehicle-art-toyota">
+                <span class="classic-vehicle-era">1973 · AÑOS 70</span>
+                <span class="classic-vehicle-code">CELICA</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Toyota Celica Liftback</h3><p>2.0 L · 18R-G · Fastback</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-photo">
+                <img src="images/trueno.jfif" alt="Toyota Sprinter Trueno AE86" loading="lazy" decoding="async">
+                <span class="classic-vehicle-era">1983 · AÑOS 80</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Toyota Sprinter Trueno</h3><p>1.6 L · 4A-GE · Coupé ligero</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-art classic-vehicle-art-mazda">
+                <span class="classic-vehicle-era">1985 · AÑOS 80</span>
+                <span class="classic-vehicle-code">FC3S</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Mazda RX-7</h3><p>1.3 L · 13B rotativo · Serie FC</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-photo">
+                <img src="images/7Q7YH4NVMZA3RBC3DKDZZ7UAQU.avif" alt="Nissan Skyline GT-R R32" loading="lazy" decoding="async">
+                <span class="classic-vehicle-era">1989 · AÑOS 80</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Nissan Skyline GT-R</h3><p>2.6 L · RB26DETT · ATTESA E-TS</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-photo">
+                <img src="images/d70036c5288b5b1a4c5e535a1e9632af.jpg" alt="Honda NSX de primera generación" loading="lazy" decoding="async">
+                <span class="classic-vehicle-era">1990 · AÑOS 90</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Honda NSX</h3><p>3.0 L · V6 VTEC · Motor central</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-photo">
+                <img src="images/rx7.jfif" alt="Mazda RX-7 FD3S" loading="lazy" decoding="async">
+                <span class="classic-vehicle-era">1992 · AÑOS 90</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Mazda RX-7</h3><p>1.3 L · 13B-REW biturbo · Serie FD</p></div>
+            </article>
+            <article class="classic-vehicle-card">
+              <div class="classic-vehicle-photo">
+                <img src="images/1997-toyota-supra-sold-for-176-000-at-auction.jpg" alt="Toyota Supra A80" loading="lazy" decoding="async">
+                <span class="classic-vehicle-era">1993 · AÑOS 90</span>
+              </div>
+              <div class="classic-vehicle-copy"><h3>Toyota Supra</h3><p>3.0 L · 2JZ-GTE biturbo · Serie A80</p></div>
+            </article>
+          </section>
         </div>
       </div>
     </div>

@@ -21,7 +21,7 @@ La carpeta `images/` también contiene una copia adicional de `index.html` y `st
 
 - **Carrusel principal:** 14 slides con indicadores, controles anterior/siguiente y reproducción automática cada seis segundos. Incluye un botón para pausar o reanudar; la reproducción se pausa al navegar con el teclado y comienza pausada si el sistema solicita movimiento reducido.
 
-- **Garage:** galería de 14 tarjetas informativas con imagen, modelo y descripción. Las tarjetas son de presentación y no enlazan a páginas de detalle.
+- **Garage:** galería de 14 tarjetas informativas y una invitación al garage clásico. Su modal presenta 12 deportivos japoneses de las décadas de 1960, 1970, 1980 y 1990.
 
 - **Cultura JDM:** sección editorial con imagen de fondo y texto sobre el propósito del sitio.
 
