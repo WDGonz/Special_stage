@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const heroVideoSources = {
     "gtr-r32": "videos/gtrvideo.mp4",
-    "supra-mk4": "videos/supra-mk4.mp4",
+    "supra-mk4": "videos/supravideo.mp4",
     "evo-v": "videos/evo-v.mp4",
     "gto": "videos/gto.mp4",
     "nsx": "videos/nsx.mp4",
