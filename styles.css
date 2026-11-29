@@ -173,11 +173,13 @@ button:focus-visible {
   opacity: 1;
 }
 
-.hero .carousel-item[data-vehicle="gtr-r32"] .hero-image {
+.hero .carousel-item[data-vehicle="gtr-r32"] .hero-image,
+.hero .carousel-item[data-vehicle="supra-mk4"] .hero-image {
   display: none;
 }
 
-.hero .carousel-item[data-vehicle="gtr-r32"] .hero-video {
+.hero .carousel-item[data-vehicle="gtr-r32"] .hero-video,
+.hero .carousel-item[data-vehicle="supra-mk4"] .hero-video {
   opacity: 1;
 }
 

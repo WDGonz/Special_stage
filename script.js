@@ -169,10 +169,10 @@ document.addEventListener("DOMContentLoaded", function () {
   items.forEach(function (item) {
     const source = heroVideoSources[item.dataset.vehicle];
     const image = item.querySelector(".hero-image");
-    if (!source || !image) return;
+    const videoOnly = item.dataset.vehicle === "gtr-r32" || item.dataset.vehicle === "supra-mk4";
+    const video = item.querySelector(".hero-video") || document.createElement("video");
+    if (!source || (!image && !videoOnly)) return;
 
-    const videoOnly = item.dataset.vehicle === "gtr-r32";
-    const video = document.createElement("video");
     video.className = "hero-video";
     video.muted = true;
     video.loop = true;
@@ -201,7 +201,9 @@ document.addEventListener("DOMContentLoaded", function () {
       video.load();
     });
 
-    image.before(video);
+    if (!video.isConnected) {
+      image.before(video);
+    }
     heroVideos.set(item, entry);
   });
 
