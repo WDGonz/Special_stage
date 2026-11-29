@@ -78,7 +78,20 @@ document.addEventListener("DOMContentLoaded", function () {
   const autoplayToggle = carouselElement.querySelector(".carousel-autoplay-toggle");
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const heroVideoSources = {
-    // Register uploaded clips here, keyed by each slide's data-vehicle.
+    "gtr-r32": "videos/gtr-r32.mp4",
+    "supra-mk4": "videos/supra-mk4.mp4",
+    "evo-v": "videos/evo-v.mp4",
+    "gto": "videos/gto.mp4",
+    "nsx": "videos/nsx.mp4",
+    "impreza-wrx-sti": "videos/impreza-wrx-sti.mp4",
+    "s2000": "videos/s2000.mp4",
+    "rx7-fd": "videos/rx7-fd.mp4",
+    "silvia-s15": "videos/silvia-s15.mp4",
+    "ae86-trueno": "videos/ae86-trueno.mp4",
+    "ae86-levin": "videos/ae86-levin.mp4",
+    "civic-ek9": "videos/civic-ek9.mp4",
+    "integra-dc2": "videos/integra-dc2.mp4",
+    "supra-2jz": "videos/supra-2jz.mp4"
   };
   const heroVideos = new Map();
   const hasAutoplayToggle = Boolean(autoplayToggle);
