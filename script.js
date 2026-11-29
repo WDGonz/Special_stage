@@ -77,6 +77,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const nextButton = carouselElement.querySelector(".carousel-control-next");
   const autoplayToggle = carouselElement.querySelector(".carousel-autoplay-toggle");
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const heroVideoSources = {
+    // Register uploaded clips here, keyed by each slide's data-vehicle.
+  };
+  const heroVideos = new Map();
   const hasAutoplayToggle = Boolean(autoplayToggle);
   const carousel = window.bootstrap && window.bootstrap.Carousel
     ? window.bootstrap.Carousel.getOrCreateInstance(carouselElement, {
@@ -94,6 +98,82 @@ document.addEventListener("DOMContentLoaded", function () {
   let fallbackTimer = null;
   let fallbackHoverPaused = false;
 
+  function stopHeroVideos() {
+    heroVideos.forEach(function (entry, item) {
+      entry.video.pause();
+      if (entry.video.hasAttribute("src")) {
+        entry.video.removeAttribute("src");
+        entry.video.load();
+      }
+      item.classList.remove("hero-video-playing");
+    });
+  }
+
+  function syncHeroVideos() {
+    heroVideos.forEach(function (entry, item) {
+      const shouldPlay = item.classList.contains("active") &&
+        autoplayEnabled &&
+        !motionPreference.matches &&
+        !entry.failed;
+
+      if (!shouldPlay) {
+        entry.video.pause();
+        if (entry.video.hasAttribute("src")) {
+          entry.video.removeAttribute("src");
+          entry.video.load();
+        }
+        item.classList.remove("hero-video-playing");
+        return;
+      }
+
+      if (!entry.video.hasAttribute("src")) {
+        entry.video.src = entry.source;
+        entry.video.load();
+      }
+
+      entry.video.play().catch(function (error) {
+        if (error.name !== "AbortError") {
+          entry.failed = true;
+          item.classList.remove("hero-video-playing");
+          entry.video.pause();
+          entry.video.removeAttribute("src");
+          entry.video.load();
+        }
+      });
+    });
+  }
+
+  items.forEach(function (item) {
+    const source = heroVideoSources[item.dataset.vehicle];
+    const image = item.querySelector(".hero-image");
+    if (!source || !image) return;
+
+    const video = document.createElement("video");
+    video.className = "hero-video";
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "none";
+    video.poster = image.currentSrc || image.src;
+    video.setAttribute("aria-hidden", "true");
+    video.tabIndex = -1;
+
+    const entry = { video: video, source: source, failed: false };
+    video.addEventListener("playing", function () {
+      item.classList.add("hero-video-playing");
+    });
+    video.addEventListener("error", function () {
+      entry.failed = true;
+      item.classList.remove("hero-video-playing");
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    });
+
+    image.before(video);
+    heroVideos.set(item, entry);
+  });
+
   function showSlide(index) {
     currentIndex = (index + items.length) % items.length;
 
@@ -105,6 +185,8 @@ document.addEventListener("DOMContentLoaded", function () {
       indicator.classList.toggle("active", indicatorIndex === currentIndex);
       indicator.setAttribute("aria-current", indicatorIndex === currentIndex ? "true" : "false");
     });
+
+    syncHeroVideos();
   }
 
   function updateAutoplay() {
@@ -116,6 +198,8 @@ document.addEventListener("DOMContentLoaded", function () {
         autoplayEnabled ? "Pausar reproducción automática" : "Reanudar reproducción automática"
       );
     }
+
+    syncHeroVideos();
 
     if (carousel) {
       if (autoplayEnabled) {
@@ -152,6 +236,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  carouselElement.addEventListener("slide.bs.carousel", stopHeroVideos);
+  carouselElement.addEventListener("slid.bs.carousel", syncHeroVideos);
+
   if (!carousel) {
     carouselElement.addEventListener("mouseenter", function () {
       fallbackHoverPaused = true;
@@ -168,6 +255,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (autoplayToggle && event.matches && autoplayEnabled) {
       autoplayEnabled = false;
       updateAutoplay();
+    } else {
+      syncHeroVideos();
     }
   });
 

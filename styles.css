@@ -143,6 +143,7 @@ button:focus-visible {
 }
 
 .hero-image,
+.hero-video,
 .hero-shade {
   position: absolute;
   inset: 0;
@@ -153,16 +154,34 @@ button:focus-visible {
 .hero-image {
   object-fit: cover;
   object-position: center 54%;
+  transition: opacity 180ms ease;
+}
+
+.hero-video {
+  z-index: 1;
+  object-fit: cover;
+  object-position: center 54%;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.hero-video-playing .hero-image {
+  opacity: 0;
+}
+
+.hero-video-playing .hero-video {
+  opacity: 1;
 }
 
 .hero-shade {
+  z-index: 2;
   background: linear-gradient(90deg, rgba(10, 11, 12, 0.9) 0%, rgba(10, 11, 12, 0.66) 37%, rgba(10, 11, 12, 0.08) 80%),
     linear-gradient(0deg, rgba(10, 11, 12, 0.52), transparent 36%);
 }
 
 .hero-copy {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   top: 50%;
   left: clamp(2rem, 12vw, 11rem);
   width: min(550px, 57%);
@@ -246,6 +265,7 @@ button:focus-visible {
 
 .hero-model {
   position: absolute;
+  z-index: 3;
   right: clamp(2rem, 8vw, 8rem);
   bottom: 3.2rem;
   color: rgba(255, 255, 255, 0.78);

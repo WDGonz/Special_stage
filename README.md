@@ -27,6 +27,7 @@ La carpeta `images/` también contiene una copia adicional de `index.html` y `st
 - **Cierre y pie de página:** llamada a volver al inicio e iconos de redes sociales.
 
 - **Imágenes:** los recursos se sirven desde `images/`. Las imágenes secundarias usan carga diferida y la imagen del primer slide tiene prioridad de carga.
+- **Videos del carrusel:** cada slide conserva su imagen como poster y alternativa estática. Para añadir un clip, súbelo como `images/videos/<data-vehicle>.mp4` (MP4/H.264) y registra su ruta en `heroVideoSources` dentro de `script.js`. Solo se carga y reproduce el video del slide activo; se mantiene la imagen si falta el clip, falla la carga o está activada la preferencia de movimiento reducido.
 
 - **Adaptabilidad:** la galería usa tres columnas en escritorio, dos en tablet y una en pantallas pequeñas.
 
