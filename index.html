@@ -278,6 +278,20 @@
           <div class="card-image" tabindex="0" role="button" aria-label="Ver información técnica de Honda Integra Type R"><img src="images/integra.jfif" alt="Fotografía del Honda Integra Type R" loading="lazy" decoding="async"><span class="card-number">14</span></div>
           <div class="card-copy"><p class="card-kicker">HONDA · TYPE R</p><h3>Integra Type R</h3><p>Ligereza, VTEC y una dirección legendaria entre los compactos deportivos.</p></div>
         </article>
+        <article class="classic-garage-card" aria-labelledby="classicGarageTeaserTitle">
+          <div class="classic-garage-art" aria-hidden="true">
+            <span class="classic-garage-art-label">SPECIAL<br>STAGE</span>
+            <span class="classic-garage-art-index">CLASSIC / 01</span>
+          </div>
+          <div class="classic-garage-copy">
+            <p class="card-kicker">NUEVA COLECCIÓN</p>
+            <h3 id="classicGarageTeaserTitle">EL GARAGE<br><em>CLÁSICO.</em></h3>
+            <p>Historias, diseño e ingeniería de los autos que marcaron generaciones.</p>
+            <button class="button button-red" type="button" data-bs-toggle="modal" data-bs-target="#classicGarageModal">
+              Descubrir el garage <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -333,6 +347,30 @@
               <div><dt>Peso</dt><dd id="specWeight"></dd></div>
               <div><dt>0–100 km/h</dt><dd id="specAcceleration"></dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade vehicle-modal classic-garage-modal" id="classicGarageModal" tabindex="-1" aria-labelledby="classicGarageModalTitle" aria-describedby="classicGarageDescription" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <button type="button" class="vehicle-modal-close" data-bs-dismiss="modal" aria-label="Cerrar">×</button>
+        <div class="classic-garage-grid">
+          <div class="classic-garage-art classic-garage-modal-art" aria-hidden="true">
+            <span class="classic-garage-art-label">SPECIAL<br>STAGE</span>
+            <span class="classic-garage-art-index">CLASSIC / 01</span>
+          </div>
+          <div class="classic-garage-modal-copy">
+            <p class="card-kicker">UNA NUEVA COLECCIÓN</p>
+            <h2 id="classicGarageModalTitle">EL GARAGE<br><em>CLÁSICO.</em></h2>
+            <p class="vehicle-modal-description" id="classicGarageDescription">Estamos preparando un espacio para celebrar autos clásicos de distintas épocas y lugares. Muy pronto, cada máquina tendrá su propia historia.</p>
+            <ul class="classic-garage-highlights" aria-label="Lo que encontrarás">
+              <li><span>01</span> Diseño que perdura</li>
+              <li><span>02</span> Ingeniería con carácter</li>
+              <li><span>03</span> Historias de carretera</li>
+            </ul>
+            <p class="classic-garage-status">COLECCIÓN EN PREPARACIÓN</p>
           </div>
         </div>
       </div>
