@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const autoplayToggle = carouselElement.querySelector(".carousel-autoplay-toggle");
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const heroVideoSources = {
-    "gtr-r32": "videos/gtr-r32.mp4",
+    "gtr-r32": "videos/kling_20261130_VIDEO_podrias_ge_256_0.mp4",
     "supra-mk4": "videos/supra-mk4.mp4",
     "evo-v": "videos/evo-v.mp4",
     "gto": "videos/gto.mp4",
@@ -93,6 +93,8 @@ document.addEventListener("DOMContentLoaded", function () {
     "integra-dc2": "videos/integra-dc2.mp4",
     "supra-2jz": "videos/supra-2jz.mp4"
   };
+  const scriptElement = document.querySelector('script[src$="script.js"]');
+  const heroVideoBaseUrl = scriptElement ? scriptElement.src : document.baseURI;
   const heroVideos = new Map();
   const hasAutoplayToggle = Boolean(autoplayToggle);
   const carousel = window.bootstrap && window.bootstrap.Carousel
@@ -171,7 +173,11 @@ document.addEventListener("DOMContentLoaded", function () {
     video.setAttribute("aria-hidden", "true");
     video.tabIndex = -1;
 
-    const entry = { video: video, source: source, failed: false };
+    const entry = {
+      video: video,
+      source: new URL(source, heroVideoBaseUrl).href,
+      failed: false
+    };
     video.addEventListener("playing", function () {
       item.classList.add("hero-video-playing");
     });
