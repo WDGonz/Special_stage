@@ -134,6 +134,7 @@ button:focus-visible {
 }
 
 .hero-image,
+.hero-video,
 .hero-shade {
   position: absolute;
   inset: 0;
@@ -141,7 +142,8 @@ button:focus-visible {
   height: 100%;
 }
 
-.hero-image {
+.hero-image,
+.hero-video {
   object-fit: cover;
   object-position: center 54%;
 }
