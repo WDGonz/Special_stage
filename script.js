@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const autoplayToggle = carouselElement.querySelector(".carousel-autoplay-toggle");
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const heroVideoSources = {
-    "gtr-r32": "videos/kling_20261130_VIDEO_podrias_ge_256_0.mp4",
+    "gtr-r32": "videos/gtrvideo.mp4",
     "supra-mk4": "videos/supra-mk4.mp4",
     "evo-v": "videos/evo-v.mp4",
     "gto": "videos/gto.mp4",
@@ -126,12 +126,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function syncHeroVideos() {
     heroVideos.forEach(function (entry, item) {
-      const shouldPlay = item.classList.contains("active") &&
+      const isActive = item.classList.contains("active");
+      const shouldPlay = isActive &&
         autoplayEnabled &&
         !motionPreference.matches &&
         !entry.failed;
+      const shouldLoad = isActive && !entry.failed && (entry.videoOnly || shouldPlay);
 
-      if (!shouldPlay) {
+      if (!shouldLoad) {
         entry.video.pause();
         if (entry.video.hasAttribute("src")) {
           entry.video.removeAttribute("src");
@@ -144,6 +146,12 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!entry.video.hasAttribute("src")) {
         entry.video.src = entry.source;
         entry.video.load();
+      }
+
+      if (!shouldPlay) {
+        entry.video.pause();
+        item.classList.remove("hero-video-playing");
+        return;
       }
 
       entry.video.play().catch(function (error) {
@@ -163,19 +171,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const image = item.querySelector(".hero-image");
     if (!source || !image) return;
 
+    const videoOnly = item.dataset.vehicle === "gtr-r32";
     const video = document.createElement("video");
     video.className = "hero-video";
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = "none";
-    video.poster = image.currentSrc || image.src;
+    video.preload = videoOnly ? "auto" : "none";
+    if (!videoOnly) {
+      video.poster = image.currentSrc || image.src;
+    }
     video.setAttribute("aria-hidden", "true");
     video.tabIndex = -1;
 
     const entry = {
       video: video,
       source: new URL(source, heroVideoBaseUrl).href,
+      videoOnly: videoOnly,
       failed: false
     };
     video.addEventListener("playing", function () {

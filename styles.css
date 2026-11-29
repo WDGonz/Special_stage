@@ -173,6 +173,14 @@ button:focus-visible {
   opacity: 1;
 }
 
+.hero .carousel-item[data-vehicle="gtr-r32"] .hero-image {
+  display: none;
+}
+
+.hero .carousel-item[data-vehicle="gtr-r32"] .hero-video {
+  opacity: 1;
+}
+
 .hero-shade {
   z-index: 2;
   background: linear-gradient(90deg, rgba(10, 11, 12, 0.9) 0%, rgba(10, 11, 12, 0.66) 37%, rgba(10, 11, 12, 0.08) 80%),
