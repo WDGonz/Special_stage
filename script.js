@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const heroVideoSources = {
     "gtr-r32": "videos/gtrvideo.mp4",
     "supra-mk4": "videos/supravideo.mp4",
-    "evo-v": "videos/evo-v.mp4",
+    "evo-v": "videos/lancervideo.mp4",
     "gto": "videos/gto.mp4",
     "nsx": "videos/nsx.mp4",
     "impreza-wrx-sti": "videos/impreza-wrx-sti.mp4",
@@ -169,7 +169,9 @@ document.addEventListener("DOMContentLoaded", function () {
   items.forEach(function (item) {
     const source = heroVideoSources[item.dataset.vehicle];
     const image = item.querySelector(".hero-image");
-    const videoOnly = item.dataset.vehicle === "gtr-r32" || item.dataset.vehicle === "supra-mk4";
+    const videoOnly = item.dataset.vehicle === "gtr-r32" ||
+      item.dataset.vehicle === "supra-mk4" ||
+      item.dataset.vehicle === "evo-v";
     const video = item.querySelector(".hero-video") || document.createElement("video");
     if (!source || (!image && !videoOnly)) return;
 

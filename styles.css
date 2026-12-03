@@ -174,12 +174,14 @@ button:focus-visible {
 }
 
 .hero .carousel-item[data-vehicle="gtr-r32"] .hero-image,
-.hero .carousel-item[data-vehicle="supra-mk4"] .hero-image {
+.hero .carousel-item[data-vehicle="supra-mk4"] .hero-image,
+.hero .carousel-item[data-vehicle="evo-v"] .hero-image {
   display: none;
 }
 
 .hero .carousel-item[data-vehicle="gtr-r32"] .hero-video,
-.hero .carousel-item[data-vehicle="supra-mk4"] .hero-video {
+.hero .carousel-item[data-vehicle="supra-mk4"] .hero-video,
+.hero .carousel-item[data-vehicle="evo-v"] .hero-video {
   opacity: 1;
 }
 
