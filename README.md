@@ -28,7 +28,7 @@ La carpeta `images/` también contiene una copia adicional de `index.html` y `st
 - **Cierre y pie de página:** llamada a volver al inicio e iconos de redes sociales.
 
 - **Imágenes:** los recursos se sirven desde `images/`. Las imágenes secundarias usan carga diferida y la imagen del primer slide tiene prioridad de carga.
-- **Videos del carrusel:** las dos primeras opciones reproducen `videos/gtrvideo.mp4` y `videos/supravideo.mp4` en lugar de imágenes. Los demás slides conservan sus imágenes como poster y alternativa estática. Solo se carga el video del slide activo; añade los clips restantes a `videos/` y registra sus rutas en `heroVideoSources` dentro de `script.js`.
+- **Videos del carrusel:** GT-R, Supra, Lancer Evolution y GTO reproducen sus videos desde `videos/` en lugar de imágenes. Los demás slides conservan sus imágenes como poster y alternativa estática. Solo se carga el video del slide activo; registra los nuevos clips y sus rutas en `heroVideoSources` dentro de `script.js`.
 
 - **Adaptabilidad:** la galería usa tres columnas en escritorio, dos en tablet y una en pantallas pequeñas.
 
