@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ? window.bootstrap.Carousel.getOrCreateInstance(carouselElement, {
         interval: 5000,
         ride: hasAutoplayToggle ? false : "carousel",
-        pause: hasAutoplayToggle ? "hover" : false,
+        pause: false,
         wrap: true,
         touch: true
       })
@@ -265,7 +265,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     carouselElement.addEventListener("focusin", function (event) {
-      if (autoplayEnabled && !autoplayToggle.contains(event.target)) {
+      if (
+        autoplayEnabled &&
+        !autoplayToggle.contains(event.target) &&
+        event.target.matches(":focus-visible")
+      ) {
         autoplayEnabled = false;
         updateAutoplay();
       }
