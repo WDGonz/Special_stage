@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const hasAutoplayToggle = Boolean(autoplayToggle);
   const carousel = window.bootstrap && window.bootstrap.Carousel
     ? window.bootstrap.Carousel.getOrCreateInstance(carouselElement, {
-        interval: 6000,
+        interval: 5000,
         ride: hasAutoplayToggle ? false : "carousel",
         pause: hasAutoplayToggle ? "hover" : false,
         wrap: true,
@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (autoplayEnabled && !fallbackHoverPaused) {
       fallbackTimer = window.setInterval(function () {
         showSlide(currentIndex + 1);
-      }, 6000);
+      }, 5000);
     }
   }
 
