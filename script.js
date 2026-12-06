@@ -87,9 +87,9 @@ document.addEventListener("DOMContentLoaded", function () {
     "s2000": "videos/s2000.mp4",
     "rx7-fd": "videos/rx7-fd.mp4",
     "silvia-s15": "videos/silvia-s15.mp4",
-    "ae86-trueno": "videos/ae86-trueno.mp4",
+    "ae86-trueno": "videos/hachiroku.mp4",
     "ae86-levin": "videos/ae86-levin.mp4",
-    "civic-ek9": "videos/civic-ek9.mp4",
+    "civic-ek9": "videos/civicvideo.mp4",
     "integra-dc2": "videos/integra-dc2.mp4",
     "supra-2jz": "videos/supra-2jz.mp4"
   };
@@ -172,7 +172,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const videoOnly = item.dataset.vehicle === "gtr-r32" ||
       item.dataset.vehicle === "supra-mk4" ||
       item.dataset.vehicle === "evo-v" ||
-      item.dataset.vehicle === "gto";
+      item.dataset.vehicle === "gto" ||
+      item.dataset.vehicle === "ae86-trueno" ||
+      item.dataset.vehicle === "civic-ek9";
     const video = item.querySelector(".hero-video") || document.createElement("video");
     if (!source || (!image && !videoOnly)) return;
 

@@ -176,14 +176,18 @@ button:focus-visible {
 .hero .carousel-item[data-vehicle="gtr-r32"] .hero-image,
 .hero .carousel-item[data-vehicle="supra-mk4"] .hero-image,
 .hero .carousel-item[data-vehicle="evo-v"] .hero-image,
-.hero .carousel-item[data-vehicle="gto"] .hero-image {
+.hero .carousel-item[data-vehicle="gto"] .hero-image,
+.hero .carousel-item[data-vehicle="ae86-trueno"] .hero-image,
+.hero .carousel-item[data-vehicle="civic-ek9"] .hero-image {
   display: none;
 }
 
 .hero .carousel-item[data-vehicle="gtr-r32"] .hero-video,
 .hero .carousel-item[data-vehicle="supra-mk4"] .hero-video,
 .hero .carousel-item[data-vehicle="evo-v"] .hero-video,
-.hero .carousel-item[data-vehicle="gto"] .hero-video {
+.hero .carousel-item[data-vehicle="gto"] .hero-video,
+.hero .carousel-item[data-vehicle="ae86-trueno"] .hero-video,
+.hero .carousel-item[data-vehicle="civic-ek9"] .hero-video {
   opacity: 1;
 }
 
