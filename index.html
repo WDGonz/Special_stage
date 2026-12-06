@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101113">
+  <meta property="og:title" content="Special Stage — Cultura JDM">
+  <meta property="og:description" content="Un homenaje a los deportivos japoneses, su historia y la cultura JDM.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/OIG3.b3COJ.5Jp.jpeg">
+  <script>document.documentElement.classList.add("js");</script>
   <meta name="description" content="Special Stage: un homenaje a los deportivos japoneses, su historia y la cultura JDM.">
   <title>Special Stage — Cultura JDM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,12 +20,25 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <img src="images/OIG3.b3COJ.5Jp.jpeg" alt="" class="brand-mark">
+      <span class="preloader-word">SPECIAL<span>STAGE</span></span>
+      <span class="preloader-bar"></span>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
   <header class="site-header" id="inicio">
     <a class="brand" href="#inicio" aria-label="Special Stage, inicio">
       <img src="images/OIG3.b3COJ.5Jp.jpeg" alt="" class="brand-mark">
       <span class="brand-name">SPECIAL<span>STAGE</span></span>
     </a>
-    <nav class="site-nav" aria-label="Navegación principal">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
       <a href="#garage">El garage</a>
       <a href="#filosofia">Cultura JDM</a>
@@ -28,7 +46,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <section class="hero" aria-label="Autos deportivos japoneses destacados">
       <div id="jdmCarousel" class="carousel slide carousel-fade" data-bs-touch="true">
         <div class="carousel-indicators">
@@ -48,8 +66,8 @@
           <button type="button" data-bs-target="#jdmCarousel" data-bs-slide-to="13" aria-label="Ver Toyota Supra 2JZ"></button>
         </div>
         <div class="carousel-inner">
-          <article class="carousel-item active" data-vehicle="gtr-r32">
-            <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <article class="carousel-item active" data-vehicle="gtr-r32" data-video="videos/gtrvideo.mp4">
+            <video class="hero-video" muted loop playsinline poster="images/7Q7YH4NVMZA3RBC3DKDZZ7UAQU.avif" aria-hidden="true"></video>
             <div class="hero-shade"></div>
             <div class="hero-copy">
               <p class="eyebrow"><span></span> ÍCONOS DE JAPÓN · 01 / 14</p>
@@ -59,8 +77,8 @@
             </div>
             <span class="hero-model">NISSAN GT-R</span>
           </article>
-          <article class="carousel-item" data-vehicle="supra-mk4">
-            <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <article class="carousel-item" data-vehicle="supra-mk4" data-video="videos/supravideo.mp4">
+            <video class="hero-video" muted loop playsinline poster="images/1997-toyota-supra-sold-for-176-000-at-auction.jpg" aria-hidden="true"></video>
             <div class="hero-shade"></div>
             <div class="hero-copy">
               <p class="eyebrow"><span></span> LEYENDAS DEL ASFALTO · 02 / 14</p>
@@ -70,8 +88,8 @@
             </div>
             <span class="hero-model">TOYOTA SUPRA</span>
           </article>
-          <article class="carousel-item" data-vehicle="evo-v">
-            <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <article class="carousel-item" data-vehicle="evo-v" data-video="videos/lancervideo.mp4">
+            <video class="hero-video" muted loop playsinline poster="images/mitsubishi-lancer-evo-v.webp" aria-hidden="true"></video>
             <div class="hero-shade"></div>
             <div class="hero-copy">
               <p class="eyebrow"><span></span> NACIDO EN EL RALLY · 03 / 14</p>
@@ -81,8 +99,8 @@
             </div>
             <span class="hero-model">MITSUBISHI LANCER EVO V</span>
           </article>
-          <article class="carousel-item" data-vehicle="gto">
-            <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <article class="carousel-item" data-vehicle="gto" data-video="videos/gtovideo.mp4">
+            <video class="hero-video" muted loop playsinline poster="images/1993-mitsubishi-gto-z16a-twin-turbo.jpeg" aria-hidden="true"></video>
             <div class="hero-shade"></div>
             <div class="hero-copy">
               <p class="eyebrow"><span></span> POTENCIA DE LOS 90 · 04 / 14</p>
@@ -92,8 +110,8 @@
             </div>
             <span class="hero-model">MITSUBISHI GTO</span>
           </article>
-          <article class="carousel-item" data-vehicle="nsx">
-            <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <article class="carousel-item" data-vehicle="nsx" data-video="videos/nsxvideo.mp4">
+            <video class="hero-video" muted loop playsinline poster="images/d70036c5288b5b1a4c5e535a1e9632af.jpg" aria-hidden="true"></video>
             <div class="hero-shade"></div>
             <div class="hero-copy">
               <p class="eyebrow"><span></span> PRECISIÓN EN ESTADO PURO · 05 / 14</p>
@@ -103,8 +121,8 @@
             </div>
             <span class="hero-model">HONDA NSX</span>
           </article>
-          <article class="carousel-item" data-vehicle="impreza-wrx-sti">
-            <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <article class="carousel-item" data-vehicle="impreza-wrx-sti" data-video="videos/subaruvideo.mp4">
+            <video class="hero-video" muted loop playsinline poster="images/Subaru_Impreza_WRX_STi_2011-00.jpg.webp" aria-hidden="true"></video>
             <div class="hero-shade"></div>
             <div class="hero-copy">
               <p class="eyebrow"><span></span> ADN DE RALLY · 06 / 14</p>
@@ -114,7 +132,7 @@
             </div>
             <span class="hero-model">SUBARU IMPREZA WRX STI</span>
           </article>
-          <article class="carousel-item" data-vehicle="s2000">
+          <article class="carousel-item" data-vehicle="s2000" data-video="videos/s2000.mp4">
             <img src="images/honda-s2000-ap1-ap2.webp" class="hero-image" alt="Honda S2000 roadster deportivo" loading="lazy" decoding="async">
             <div class="hero-shade"></div>
             <div class="hero-copy">
@@ -125,7 +143,7 @@
             </div>
             <span class="hero-model">HONDA S2000</span>
           </article>
-          <article class="carousel-item" data-vehicle="rx7-fd">
+          <article class="carousel-item" data-vehicle="rx7-fd" data-video="videos/rx7-fd.mp4">
             <img src="images/rx7.jfif" class="hero-image" alt="Mazda RX-7 con motor rotativo" loading="lazy" decoding="async">
             <div class="hero-shade"></div>
             <div class="hero-copy">
@@ -136,7 +154,7 @@
             </div>
             <span class="hero-model">MAZDA RX-7</span>
           </article>
-          <article class="carousel-item" data-vehicle="silvia-s15">
+          <article class="carousel-item" data-vehicle="silvia-s15" data-video="videos/silvia-s15.mp4">
             <img src="images/s15.jfif" class="hero-image" alt="Nissan Silvia S15 de propulsión trasera" loading="lazy" decoding="async">
             <div class="hero-shade"></div>
             <div class="hero-copy">
@@ -147,8 +165,8 @@
             </div>
             <span class="hero-model">NISSAN SILVIA S15</span>
           </article>
-          <article class="carousel-item" data-vehicle="ae86-trueno">
-            <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <article class="carousel-item" data-vehicle="ae86-trueno" data-video="videos/hachiroku.mp4">
+            <video class="hero-video" muted loop playsinline poster="images/trueno.jfif" aria-hidden="true"></video>
             <div class="hero-shade"></div>
             <div class="hero-copy">
               <p class="eyebrow"><span></span> LEYENDA HACHI-ROKU · 10 / 14</p>
@@ -158,7 +176,7 @@
             </div>
             <span class="hero-model">TOYOTA SPRINTER TRUENO AE86</span>
           </article>
-          <article class="carousel-item" data-vehicle="ae86-levin">
+          <article class="carousel-item" data-vehicle="ae86-levin" data-video="videos/ae86-levin.mp4">
             <img src="images/levin.jfif" class="hero-image" alt="Toyota Corolla Levin AE86" loading="lazy" decoding="async">
             <div class="hero-shade"></div>
             <div class="hero-copy">
@@ -169,8 +187,8 @@
             </div>
             <span class="hero-model">TOYOTA COROLLA LEVIN AE86</span>
           </article>
-          <article class="carousel-item" data-vehicle="civic-ek9">
-            <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <article class="carousel-item" data-vehicle="civic-ek9" data-video="videos/civicvideo.mp4">
+            <video class="hero-video" muted loop playsinline poster="images/civic.jfif" aria-hidden="true"></video>
             <div class="hero-shade"></div>
             <div class="hero-copy">
               <p class="eyebrow"><span></span> NATIVO DE CIRCUITO · 12 / 14</p>
@@ -180,7 +198,7 @@
             </div>
             <span class="hero-model">HONDA CIVIC TYPE R</span>
           </article>
-          <article class="carousel-item" data-vehicle="integra-dc2">
+          <article class="carousel-item" data-vehicle="integra-dc2" data-video="videos/integra-dc2.mp4">
             <img src="images/integra.jfif" class="hero-image" alt="Honda Integra Type R deportivo" loading="lazy" decoding="async">
             <div class="hero-shade"></div>
             <div class="hero-copy">
@@ -191,7 +209,7 @@
             </div>
             <span class="hero-model">HONDA INTEGRA TYPE R</span>
           </article>
-          <article class="carousel-item" data-vehicle="supra-2jz">
+          <article class="carousel-item" data-vehicle="supra-2jz" data-video="videos/supra-2jz.mp4">
             <img src="images/1997-toyota-supra-sold-for-176-000-at-auction.jpg" class="hero-image" alt="Toyota Supra 2JZ con motor turbo" loading="lazy" decoding="async">
             <div class="hero-shade"></div>
             <div class="hero-copy">
@@ -209,9 +227,18 @@
         <button class="carousel-control-next" type="button" data-bs-target="#jdmCarousel" data-bs-slide="next" aria-label="Siguiente">
           <span class="carousel-control-next-icon" aria-hidden="true"></span>
         </button>
+        <div class="hero-counter" aria-hidden="true"><span class="current">01</span><span class="total">/ 14</span></div>
         <button class="carousel-autoplay-toggle" type="button" aria-label="Pausar reproducción automática" hidden>Pausar</button>
       </div>
     </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Skyline GT-R</span><i></i><span>Supra</span><i></i><span>Lancer Evo</span><i></i><span>GTO</span><i></i><span>NSX</span><i></i><span>Impreza STI</span><i></i><span>S2000</span><i></i><span>RX-7</span><i></i><span>Silvia S15</span><i></i><span>AE86</span><i></i><span>Civic Type R</span><i></i><span>Integra Type R</span><i></i>
+        </div>
+      </div>
+    </div>
 
     <section class="garage section-wrap" id="garage">
       <div class="section-heading">
@@ -221,6 +248,8 @@
         </div>
         <p class="section-intro">Máquinas que definieron una era. Historias que siguen vivas cada vez que giras la llave.</p>
       </div>
+      <div class="garage-filters" role="group" aria-label="Filtrar autos por marca"></div>
+      <p class="visually-hidden" id="garageStatus" aria-live="polite"></p>
       <div class="car-grid">
         <article class="car-card" data-car="supra-mk4">
           <div class="card-image" tabindex="0" role="button" aria-label="Ver información técnica de Toyota Supra"><img src="images/1997-toyota-supra-sold-for-176-000-at-auction.jpg" alt="Toyota Supra clásico" loading="lazy" decoding="async"><span class="card-number">01</span></div>
@@ -301,6 +330,11 @@
         <p class="eyebrow"><span></span> MÁS QUE AUTOMÓVILES</p>
         <h2>UNA CULTURA.<br><em>UNA FORMA DE VIVIR.</em></h2>
         <p>JDM no es solo una sigla. Es respeto por el detalle, pasión por la máquina y una comunidad unida por la carretera. Desde los puertos de montaña hasta las luces de la ciudad, cada auto tiene una historia que merece ser contada.</p>
+        <div class="manifesto-stats">
+          <div class="stat"><strong data-count="14">14</strong><span>LEYENDAS EN EL GARAGE</span></div>
+          <div class="stat"><strong data-count="12">12</strong><span>CLÁSICOS ARCHIVADOS</span></div>
+          <div class="stat"><strong data-count="4">4</strong><span>DÉCADAS DE HISTORIA</span></div>
+        </div>
         <a class="text-link" href="#garage">Conoce nuestras leyendas <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -324,6 +358,9 @@
     </div>
     <small>© 2026 Special Stage · Hecho para quienes viven la carretera.</small>
   </footer>
+  <button class="to-top" type="button" aria-label="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
   <div class="modal fade vehicle-modal" id="vehicleModal" tabindex="-1" aria-labelledby="vehicleModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
