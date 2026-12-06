@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const entry = videos.get(item);
         if (!entry) return;
         const isRelevant = index === targetIndex || index === leavingIndex;
-        const wantsVideo = entry.videoOnly || (autoplayEnabled && animate);
+        const wantsVideo = autoplayEnabled && animate;
         const canPlay = autoplayEnabled && heroVisible && pageVisible && !reduceMotion.matches;
 
         if (!isRelevant || entry.failed || !wantsVideo) {
