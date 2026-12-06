@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const inner = carouselElement.querySelector(".carousel-inner");
     const counterCurrent = carouselElement.querySelector(".hero-counter .current");
     const INTERVAL = 5000;
-    const scriptElement = document.querySelector('script[src$="script.js"]');
+    const scriptElement = document.querySelector('script[src^="script.js"], script[src*="/script.js"]');
     const videoBaseUrl = scriptElement ? scriptElement.src : document.baseURI;
     const videos = new Map();
     const hasAutoplayToggle = Boolean(autoplayToggle);
