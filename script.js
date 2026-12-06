@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "supra-mk4": "videos/supravideo.mp4",
     "evo-v": "videos/lancervideo.mp4",
     "gto": "videos/gtovideo.mp4",
-    "nsx": "videos/nsx.mp4",
+    "nsx": "videos/nsxvideo.mp4",
     "impreza-wrx-sti": "videos/subaruvideo.mp4",
     "s2000": "videos/s2000.mp4",
     "rx7-fd": "videos/rx7-fd.mp4",
@@ -173,6 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
       item.dataset.vehicle === "supra-mk4" ||
       item.dataset.vehicle === "evo-v" ||
       item.dataset.vehicle === "gto" ||
+      item.dataset.vehicle === "nsx" ||
       item.dataset.vehicle === "impreza-wrx-sti" ||
       item.dataset.vehicle === "ae86-trueno" ||
       item.dataset.vehicle === "civic-ek9";
