@@ -685,44 +685,5 @@ document.addEventListener("DOMContentLoaded", function () {
       button.addEventListener("pointerleave", function () { button.style.translate = ""; });
     });
 
-    const ring = document.querySelector(".cursor");
-    const dot = document.querySelector(".cursor-dot");
-    if (ring && dot) {
-      const label = ring.querySelector("span");
-      let x = -100, y = -100, rx = -100, ry = -100, running = false;
-      const loop = function () {
-        rx = lerp(rx, x, 0.2);
-        ry = lerp(ry, y, 0.2);
-        ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
-        if (Math.abs(rx - x) > 0.3 || Math.abs(ry - y) > 0.3) {
-          requestAnimationFrame(loop);
-        } else {
-          running = false;
-        }
-      };
-      window.addEventListener("pointermove", function (event) {
-        if (event.pointerType !== "mouse") return;
-        x = event.clientX;
-        y = event.clientY;
-        dot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-        ring.classList.add("is-visible");
-        dot.classList.add("is-visible");
-        if (!running) { running = true; requestAnimationFrame(loop); }
-      }, { passive: true });
-      root.addEventListener("pointerleave", function () {
-        ring.classList.remove("is-visible");
-        dot.classList.remove("is-visible");
-      });
-      document.addEventListener("pointerover", function (event) {
-        const target = event.target;
-        if (!(target instanceof Element)) return;
-        const view = target.closest(".card-image");
-        const link = target.closest("a, button, [role='button'], .filter-chip");
-        ring.classList.toggle("is-view", Boolean(view));
-        ring.classList.toggle("is-link", Boolean(link) && !view);
-        dot.classList.toggle("is-hidden", Boolean(view));
-        label.textContent = view ? "VER" : "";
-      });
-    }
   }
 });
